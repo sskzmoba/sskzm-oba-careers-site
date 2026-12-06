@@ -1,4 +1,4 @@
-# SSKZM OBA Careers & Mentors (website)
+# SSKZM Alumni Careers & Mentors (website)
 
 The public website for **careers.sskzmoba.org**: the careers bulletin, the
 "Share a notice" page and the Mentors circle for OBA life members.

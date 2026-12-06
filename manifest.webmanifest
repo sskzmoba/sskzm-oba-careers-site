@@ -1,6 +1,6 @@
 {
-  "name": "SSKZM OBA Careers & Mentors",
-  "short_name": "OBA Careers",
+  "name": "SSKZM Alumni Careers & Mentors",
+  "short_name": "Alumni Careers",
   "description": "Jobs, exams, scholarships and mentors for Sainik School Kazhakootam alumni.",
   "start_url": "index.html",
   "scope": "./",

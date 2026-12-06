@@ -181,11 +181,11 @@
     return lines.join('\n');
   }
   function nativeShare(e) {
-    navigator.share({ title: e.title, text: shareText(e) + '\n\nVia SSKZM OBA Careers:', url: postUrl(e) }).catch(function () {});
+    navigator.share({ title: e.title, text: shareText(e) + '\n\nVia SSKZM Alumni Careers:', url: postUrl(e) }).catch(function () {});
   }
   function postUrl(e) { return location.origin + location.pathname + '#p=' + encodeURIComponent(e.id); }
   function waLink(e) {
-    return 'https://wa.me/?text=' + encodeURIComponent(shareText(e) + '\n\nVia SSKZM OBA Careers: ' + postUrl(e));
+    return 'https://wa.me/?text=' + encodeURIComponent(shareText(e) + '\n\nVia SSKZM Alumni Careers: ' + postUrl(e));
   }
 
   function focusPost(id) {

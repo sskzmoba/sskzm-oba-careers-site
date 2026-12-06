@@ -1,4 +1,4 @@
-# SSKZM OBA Careers & Mentors site: project rules
+# SSKZM Alumni Careers & Mentors site: project rules
 
 - Static site only (HTML/CSS/JS), no build step; must stay editable by non-developers in the GitHub web editor.
 - Mobile-first; test at 375px width before publishing. Seniors use it: keep text large, buttons big, wording plain.
