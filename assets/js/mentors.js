@@ -187,10 +187,11 @@
       wrap.appendChild(el('div', { class: 'thread-head' },
         el('div', { class: 'avatar', 'aria-hidden': 'true', text: initials(o ? o.name : '?') }),
         el('div', { style: 'flex:1;min-width:0' }, el('b', { text: o ? o.name + ' (' + o.batch + ')' : 'Former member' }),
-          el('div', { style: 'color:var(--ink-3);font-size:.9em', text: t.topic + (t.kindLabel ? '. ' + t.kindLabel : '') })),
+          el('div', { style: 'color:var(--ink-3);font-size:.9em', text: t.topic + (t.kindLabel ? (/[?.!]$/.test(t.topic) ? ' ' : '. ') + t.kindLabel : '') })),
         el('span', { class: 'status ' + t.status, text: STATUS[t.status] || t.status })));
       if (t.role === 'mentor' && o && o.seeking) wrap.appendChild(el('div', { class: 'notice', style: 'font-size:.95em' }, el('b', { text: 'Looking for: ' }), o.seeking));
       if (o && o.phone) wrap.appendChild(el('div', { class: 'phone-box' }, o.name + ' shared their mobile: ', el('a', { href: 'tel:' + o.phone.replace(/\s/g, ''), text: o.phone })));
+      if (o && o.email) wrap.appendChild(el('div', { class: 'phone-box' }, o.name + ' shared their email: ', el('a', { href: 'mailto:' + o.email, text: o.email })));
 
       var msgs = el('div', { class: 'msgs', id: 'msgs' });
       r.messages.forEach(function (m) {
@@ -228,6 +229,13 @@
           renderThread(id);
         });
       } }, t.i_shared_phone ? 'Hide my mobile' : 'Share my mobile'));
+      if (t.status === 'active') actions.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () {
+        call('m_shareEmail', { threadId: id, share: !t.i_shared_email }).then(function (x) {
+          if (!x.success) { O.toast(x.message); return; }
+          O.toast(x.shared ? 'Your email' + (t.my_email ? ' (' + t.my_email + ')' : '') + ' is now visible in this conversation.' : 'Your email is hidden again.');
+          renderThread(id);
+        });
+      } }, t.i_shared_email ? 'Hide my email' : 'Share my email'));
       if (t.status === 'active' || t.status === 'pending') actions.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () {
         if (!confirm(t.status === 'pending' && t.role === 'mentee' ? 'Withdraw this request?' : 'Close this conversation? You can always send a new request later.')) return;
         call('m_close', { threadId: id }).then(function () { renderThread(id); });
