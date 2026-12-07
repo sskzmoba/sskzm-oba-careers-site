@@ -125,6 +125,55 @@
     });
   }
 
+  // ---------- Light / dark switch ----------
+  // Default: follow the phone's setting. Tapping the button saves the choice
+  // on this device (theme.js applies it before the page is drawn).
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function icon(paths) {
+    var s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '2');
+    s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
+    paths.forEach(function (d) {
+      var p = document.createElementNS(SVGNS, d.charAt(0) === 'c' ? 'circle' : 'path');
+      if (d.charAt(0) === 'c') { var a = d.slice(1).split(','); p.setAttribute('cx', a[0]); p.setAttribute('cy', a[1]); p.setAttribute('r', a[2]); }
+      else p.setAttribute('d', d);
+      s.appendChild(p);
+    });
+    return s;
+  }
+  var MOON = ['M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'];
+  var SUN = ['c12,12,4', 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'];
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function initTheme() {
+    var size = $('#textsize');
+    if (!size) return;
+    var btn = el('button', { class: 'textsize themebtn', id: 'themebtn', type: 'button' });
+    size.parentNode.insertBefore(btn, size);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var draw = function () {
+      var dark = isDark();
+      clear(btn).appendChild(icon(dark ? SUN : MOON));
+      btn.setAttribute('aria-label', dark ? 'Switch to light colours' : 'Switch to dark colours');
+      btn.title = dark ? 'Light colours' : 'Dark colours';
+      if (meta) meta.setAttribute('content', dark ? '#0a1029' : '#16235c');
+    };
+    btn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      store('oba_theme', next); draw();
+    });
+    if (window.matchMedia) {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) mq.addEventListener('change', draw);
+    }
+    draw();
+  }
+
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
     var ta = el('textarea', {}); ta.value = text; document.body.appendChild(ta); ta.select();
@@ -133,6 +182,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    initTheme();
     initTextSize();
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
     Array.prototype.slice.call(document.querySelectorAll('[data-help-email]')).forEach(function (h) { h.textContent = C.HELP_EMAIL; h.href = 'mailto:' + C.HELP_EMAIL; });

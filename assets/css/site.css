@@ -54,6 +54,16 @@
     --shadow: 0 1px 0 rgba(0,0,0,.3), 0 8px 22px -12px rgba(0,0,0,.6);
   }
 }
+:root[data-theme="dark"] {
+    --paper: #0e1430; --surface: #172045; --ink: #eef1fa; --ink-2: #c3c9dc; --ink-3: #98a0bb;
+    --line: #2c3766; --navy: #9fb4ff; --navy-2: #b8c7ff; --sky: #8fb6ec; --red: #ff6b7d; --red-ink: #ff8a99;
+    --ok: #6fd49e; --ok-bg: #143628; --warn-bg: #3a1622;
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 8px 22px -12px rgba(0,0,0,.6);
+  }
+
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }   /* class styles must never un-hide things */
@@ -83,6 +93,7 @@ p { margin: 0 0 0.8em; }
 /* ---------- Top bar ---------- */
 .topbar { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 30; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .topbar { background: #0a1029; } }
+:root[data-theme="dark"] .topbar { background: #0a1029; }
 .topbar .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; min-width: 0; }
 .brand img { width: 40px; height: 40px; background: #fff; border-radius: 50%; padding: 2px; }
@@ -121,6 +132,7 @@ p { margin: 0 0 0.8em; }
 .btn-primary:hover { background: var(--red-ink); border-color: var(--red-ink); }
 .btn-navy { background: var(--navy); border-color: var(--navy); color: #fff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-navy { color: #0e1430; } :root:not([data-theme="light"]) .btn-primary { color: #1b0408; } }
+:root[data-theme="dark"] .btn-navy { color: #0e1430; } :root[data-theme="dark"] .btn-primary { color: #1b0408; }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--sky); padding-inline: 10px; }
 .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
 .btn-block { width: 100%; }
@@ -153,6 +165,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: n
 .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
 .chip[aria-pressed="true"] .n { color: #cfd8ff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip[aria-pressed="true"] { color: #0e1430; } }
+:root[data-theme="dark"] .chip[aria-pressed="true"] { color: #0e1430; }
 
 .board { display: grid; gap: 22px; }
 @media (min-width: 980px) { .board { grid-template-columns: 260px 1fr; align-items: start; } }
@@ -174,6 +187,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: n
 .share-strip strong { font-family: var(--head); font-weight: 700; display: block; font-size: 1.15rem; }
 .share-strip .btn { background: #fff; color: var(--navy); border-color: #fff; flex: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .share-strip { background: #22306b; } }
+:root[data-theme="dark"] .share-strip { background: #22306b; }
 
 .list { display: grid; gap: 12px; }
 .day-label { font-weight: 700; color: var(--ink-3); font-size: 0.9rem; margin: 14px 0 -2px; }
@@ -315,6 +329,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: n
 .bubble.theirs { align-self: flex-start; border-bottom-left-radius: 4px; }
 .bubble time { display: block; font-size: 0.72rem; opacity: 0.7; margin-top: 4px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bubble.mine { background: #2d3f8f; } }
+:root[data-theme="dark"] .bubble.mine { background: #2d3f8f; }
 .composer { display: flex; gap: 8px; align-items: flex-end; }
 .composer textarea { min-height: 56px; }
 .phone-box { padding: 12px 14px; border-radius: var(--radius); background: var(--ok-bg); }
@@ -363,3 +378,9 @@ body.m-in .m-hero p, body.m-in .m-stats { display: none; }
 .to-top[hidden] { display: none; }
 @media (min-width: 860px) { .to-top { bottom: 24px; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .to-top { color: #0e1430; } }
+:root[data-theme="dark"] .to-top { color: #0e1430; }
+
+/* ---------- Light / dark switch (top bar, next to A+) ---------- */
+.themebtn { display: inline-grid; place-items: center; min-width: 46px; min-height: 40px; padding: 6px 10px; }
+.themebtn svg { width: 22px; height: 22px; }
+.themebtn + .textsize { margin-left: 8px; }
