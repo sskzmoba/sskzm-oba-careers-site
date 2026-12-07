@@ -23,7 +23,7 @@ displays what the backend returns.
 | `assets/js/common.js` | Shared helpers (API calls, safe rendering, text size). |
 | `assets/js/bulletin.js`, `share.js`, `mentors.js` | Page logic. |
 | `assets/css/site.css` | All styles. Colours at the top come from the OBA crest. |
-| `assets/fonts/` | Archivo and Atkinson Hyperlegible, self-hosted (SIL Open Font Licence). |
+| `assets/fonts/` | Newsreader (headings) and Atkinson Hyperlegible Next (text), self-hosted (SIL Open Font Licence). |
 | `assets/img/` | OBA crest and the school building photo. |
 
 ## Common edits
