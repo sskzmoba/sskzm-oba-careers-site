@@ -63,15 +63,19 @@
     });
     var exp = $('#f-exp');
     Array.prototype.slice.call(exp.querySelectorAll('label')).forEach(function (l) { l.remove(); });
+    // Counts show what exists before filtering (all open posts).
     Object.keys(O.EXP).forEach(function (k) {
-      var cb = el('input', { type: 'checkbox', value: k, onchange: function () {
+      var n = state.all.filter(function (e) { return e.section === 'job' && e.exp_level === k; }).length;
+      var cb = el('input', { type: 'checkbox', value: k, disabled: n ? null : 'disabled', onchange: function () {
         state.exp = Array.prototype.slice.call(exp.querySelectorAll('input:checked')).map(function (i) { return i.value; }); render(); } });
-      exp.appendChild(el('label', { class: 'opt' }, cb, ' ' + O.EXP[k]));
+      exp.appendChild(el('label', { class: 'opt' + (n ? '' : ' none') }, cb, ' ' + O.EXP[k] + ' ', el('span', { class: 'n', text: String(n), 'aria-label': n + (n === 1 ? ' post' : ' posts') })));
     });
     var dom = $('#domain');
+    Array.prototype.slice.call(dom.querySelectorAll('option[value]:not([value=""])')).forEach(function (o) { o.remove(); });
     Object.keys(O.DOMAINS).forEach(function (k) {
-      if (!state.all.some(function (e) { return e.domain === k; })) return;
-      dom.appendChild(el('option', { value: k, text: O.DOMAINS[k] }));
+      var n = state.all.filter(function (e) { return e.domain === k; }).length;
+      if (!n) return;
+      dom.appendChild(el('option', { value: k, text: O.DOMAINS[k] + ' (' + n + ')' }));
     });
   }
   function syncChips() {
@@ -152,23 +156,39 @@
       this.setAttribute('aria-expanded', open ? 'true' : 'false'); this.textContent = open ? 'Show less' : 'Read more';
     } }, 'Read more') : null;
 
+    var field = e.domain && O.DOMAINS[e.domain];
+    var exp = e.section === 'job' && e.exp_level && O.EXP[e.exp_level];
     var node = el('article', { class: 'post' + (soon ? ' soon' : ''), 'data-section': e.section, id: 'p-' + e.id },
       dueBlock(e),
       el('div', { class: 'post-body' },
-        el('div', { class: 'kind' }, el('span', { text: sec.long }), e.exp_level && O.EXP[e.exp_level] ? el('span', { class: 'exp', text: O.EXP[e.exp_level] }) : null),
-        el('h3', { text: e.title }),
+        el('div', { class: 'kind' }, el('span', { text: sec.long }),
+          field ? el('span', { class: 'field', text: field }) : null,
+          exp ? el('span', { class: 'exp', text: exp }) : null),
+        // The title opens the official page too: people tap titles.
+        el('h3', {}, link ? el('a', { class: 'title-link', href: link, target: '_blank', rel: 'noopener nofollow' }, e.title) : e.title),
         e.org ? el('div', { class: 'org', text: e.org }) : null,
         desc, moreBtn,
         (e.tags && e.tags.length) ? el('div', { class: 'tags' }, e.tags.map(function (t) { return el('span', { class: 'tag', text: t }); })) : null,
-        e.contributor_credit ? el('div', { class: 'credit', text: 'Shared by ' + e.contributor_credit }) : null,
+        addedLine(e, newsy),
         el('div', { class: 'actions' },
-          link ? el('a', { class: 'btn btn-navy', href: link, target: '_blank', rel: 'noopener nofollow' }, 'Official page') : null,
+          link ? el('a', { class: 'btn btn-navy', href: link, target: '_blank', rel: 'noopener nofollow' }, newsy ? 'Full article' : 'Apply / details') : null,
           // Phones get their own share sheet (WhatsApp, SMS, email...). Computers get WhatsApp and Copy link.
           canNativeShare ? el('button', { class: 'btn', type: 'button', onclick: function () { nativeShare(e); } }, 'Share') :
             el('a', { class: 'btn wa', href: waLink(e), target: '_blank', rel: 'noopener' }, 'WhatsApp'),
           canNativeShare ? null : el('button', { class: 'btn', type: 'button', onclick: function () { O.copyText(postUrl(e)).then(function () { O.toast('Link copied'); }); } }, 'Copy link'),
           el('button', { class: 'btn btn-ghost report', type: 'button', onclick: function () { openReport(e); } }, 'Report'))));
     return node;
+  }
+
+  // "Added today / yesterday / 5 Dec", so regular readers can spot what is new.
+  function addedLine(e, newsy) {
+    var bits = [];
+    if (e.added_date && !newsy) {
+      var ago = -O.daysUntil(e.added_date);
+      bits.push('Added ' + (ago <= 0 ? 'today' : ago === 1 ? 'yesterday' : O.niceDate(e.added_date).replace(/ \d{4}$/, '')));
+    }
+    if (e.contributor_credit) bits.push('Shared by ' + e.contributor_credit);
+    return bits.length ? el('div', { class: 'credit', text: bits.join(' · ') }) : null;
   }
 
   var canNativeShare = !!navigator.share && matchMedia('(pointer: coarse)').matches;
@@ -239,6 +259,15 @@
       var why = document.querySelector('#report-form input[name=why]:checked');
       sendReport(why ? why.value : 'No reason');
     });
+    // Phones: the chips stay just under the top bar; a "Top" button appears after scrolling.
+    var bar = document.querySelector('.topbar');
+    var setTop = function () { if (bar) document.documentElement.style.setProperty('--topbar-now', bar.offsetHeight + 'px'); };
+    setTop(); window.addEventListener('resize', setTop);
+    var top = el('button', { class: 'to-top', type: 'button', 'aria-label': 'Back to top', hidden: 'hidden', onclick: function () {
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    } }, '↑ Top');
+    document.body.appendChild(top);
+    window.addEventListener('scroll', function () { top.hidden = window.scrollY < window.innerHeight * 1.5; }, { passive: true });
     window.addEventListener('hashchange', function () { var w = readHash(); if (w.post) focusPost(w.post); else { syncChips(); render(); } });
     load();
   });

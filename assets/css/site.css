@@ -347,3 +347,19 @@ body.m-in .m-hero h1 { font-size: 1.35rem; max-width: none; }
 body.m-in .m-hero p, body.m-in .m-stats { display: none; }
 .m-tabs button { flex: 1 0 auto; padding-inline: 10px; }
 @media (max-width: 380px) { .m-tabs button { font-size: 0.92rem; padding-inline: 6px; } }
+
+/* ---------- Bulletin: easier scanning (Dec 2026) ---------- */
+.kind .field { color: var(--ink-2); }
+.title-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line); }
+.title-link:hover, .title-link:focus-visible { color: var(--sky); text-decoration-color: currentColor; }
+.filters .n { color: var(--ink-3); font-weight: 400; font-size: 0.85em; margin-left: auto; padding-left: 8px; }
+.filters label.opt.none { opacity: 0.55; cursor: default; }
+@media (max-width: 979px) {
+  .chips { position: sticky; top: var(--topbar-now, 60px); z-index: 20; background: var(--paper); padding-top: 8px; }
+  .post { scroll-margin-top: calc(var(--topbar-now, 60px) + 76px); }
+}
+.to-top { position: fixed; right: 16px; bottom: calc(var(--tabbar-h) + 16px); z-index: 35; min-height: 48px; padding: 0 18px;
+  border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: inherit; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+.to-top[hidden] { display: none; }
+@media (min-width: 860px) { .to-top { bottom: 24px; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .to-top { color: #0e1430; } }
