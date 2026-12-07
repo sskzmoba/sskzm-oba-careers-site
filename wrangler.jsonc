@@ -1,0 +1,14 @@
+// Cloudflare Workers settings for SSKZM Alumni Careers (careers.sskzmoba.org).
+// Static files only, no build step: the repo root is the website.
+// Files that must not be served are listed in .assetsignore.
+{
+  "name": "sskzm-alumni-careers",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
