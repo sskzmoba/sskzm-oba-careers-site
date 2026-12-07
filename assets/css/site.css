@@ -210,7 +210,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: n
 .actions .btn { min-height: 42px; padding: 6px 14px; font-size: 0.92rem; }
 .actions .btn-ghost { color: var(--ink-3); font-weight: 400; margin-left: auto; }
 .actions .report { min-height: 42px; padding-inline: 6px; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; }
-.wa { color: #1b7f43; }
+.wa { color: var(--ok); }   /* green that stays readable in dark mode too */
 
 .empty { text-align: center; padding: 40px 20px; background: var(--surface); border-radius: var(--radius-lg); }
 .empty p { color: var(--ink-2); }
