@@ -12,7 +12,7 @@ window.OBA_CONFIG = {
   HELP_EMAIL: 'sskzmobakazak@gmail.com',
 
   // Link for people who are not yet life members.
-  LIFE_MEMBERSHIP_URL: 'https://sskzmoba.org',
+  LIFE_MEMBERSHIP_URL: 'https://pages.razorpay.com/sskzmoba-lifemembership',
 
   // Posts shown before "Show more" (keeps phones fast).
   PAGE_SIZE: 30
