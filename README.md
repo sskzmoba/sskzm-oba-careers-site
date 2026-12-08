@@ -15,31 +15,44 @@ displays what the backend returns.
 | File | What it is |
 |---|---|
 | `index.html` | The bulletin: open posts, closing date first, filters and search. |
-| `share.html` | Share a notice: photo, PDF or typed text. |
-| `mentors.html` | Mentors: login with an emailed code, find a mentor, inbox, profile. |
+| `share.html` | Share a notice: photo, PDF or typed text (or forward it to careers@sskzmoba.org). |
+| `mentors.html` | "Coming soon" page for Mentors until the pilot opens. |
+| `preflight/mentors.html` | The real Mentors page (login with an emailed code, find a mentor, inbox, profile). Preview only, behind a sign-in; moves back to `mentors.html` at launch. |
 | `archive.html` | Past posts by month. |
 | `privacy.html` | Plain-language privacy notice (DPDP Act 2023). |
+| `404.html` | Page shown for an address that does not exist. |
 | `assets/js/config.js` | **The settings file**: backend URL, help email, life-membership link. |
 | `assets/js/common.js` | Shared helpers (API calls, safe rendering, text size). |
-| `assets/js/bulletin.js`, `share.js`, `mentors.js` | Page logic. |
+| `assets/js/theme.js` | Light/dark switch (follows the phone until tapped). |
+| `assets/js/bulletin.js`, `share.js`, `mentors.js`, `archive.js`, `coming-soon.js` | Page logic. |
 | `assets/css/site.css` | All styles. Colours at the top come from the OBA crest. |
 | `assets/fonts/` | Newsreader (headings) and Atkinson Hyperlegible Next (text), self-hosted (SIL Open Font Licence). |
 | `assets/img/` | OBA crest and the school building photo. |
+| `manifest.webmanifest` | Name and icon when the site is added to a phone's home screen. |
+| `_headers` | Security headers for every page (which scripts and connections are allowed). |
+| `wrangler.jsonc` | Hosting settings (Cloudflare). Not a page. |
+| `.assetsignore` | Files in the repo that are never served (this README, settings files). |
 
 ## Common edits
 
 - **Change the help email or the life-membership link:** edit `assets/js/config.js`.
 - **Change wording:** edit the text in the `.html` files directly.
-- **Backend moved to a new deployment:** paste the new `/exec` URL into `API_URL` in `assets/js/config.js`.
+- **Backend moved to a new deployment:** paste the new `/exec` URL into `API_URL` in `assets/js/config.js`. If its address no longer starts with `script.google.com`, also update `connect-src` in `_headers`, or the site cannot reach it.
+- **Added a new script file:** load it with `<script src=...>`. Scripts written inside the HTML page are blocked by `_headers`.
 
 ## Publishing
 
-GitHub Pages serves the `main` branch from the repo root. Changes go live a
-minute or two after they are merged into `main`.
+The site is hosted on Cloudflare (Workers static assets), connected to this
+repo. Every push to `main` is live at careers.sskzmoba.org in about a minute.
+There is no build step: the repo root is the website.
 
-Custom domain: add a CNAME record `careers` to `sskzmoba.github.io` in the OBA's
-ResellerClub DNS, then set `careers.sskzmoba.org` under Settings > Pages and
-enable "Enforce HTTPS".
+- Merge to `main` only with the General Secretary's go-ahead.
+- To undo a change: revert the commit on `main`, or roll back to the previous
+  version in the Cloudflare dashboard (the Worker's Deployments page).
+- Only careers.sskzmoba.org is shared with members. mentors.sskzmoba.org
+  redirects to careers.sskzmoba.org/mentors.
+- Domain and Cloudflare settings belong to the OBA platform team; ask them
+  before changing anything there.
 
 ## Safety rules for anyone editing
 
