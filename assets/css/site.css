@@ -153,8 +153,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: n
 .board-head p { color: var(--ink-2); margin: 8px 0 0; max-width: 60ch; }
 .board-head p.credit { margin-top: 4px; font-size: .95em; }
 .board-head p.credit b { color: var(--ink); font-weight: 600; }
-.board-head p.credit-lead { margin-top: 10px; font-size: 1.05em; }
-.board-head p.credit-lead b { font-weight: 700; }
 .board-meta { color: var(--ink-3); font-size: 0.9rem; }
 
 .searchrow { display: flex; gap: 10px; margin: 18px 0 12px; }
