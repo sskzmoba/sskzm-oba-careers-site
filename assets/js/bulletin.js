@@ -188,6 +188,7 @@
       bits.push('Added ' + (ago <= 0 ? 'today' : ago === 1 ? 'yesterday' : O.niceDate(e.added_date).replace(/ \d{4}$/, '')));
     }
     if (e.contributor_credit) bits.push('Shared by ' + e.contributor_credit);
+    else if (e.source === 'auto-web') bits.push('Found by the daily search');
     return bits.length ? el('div', { class: 'credit', text: bits.join(' · ') }) : null;
   }
 
