@@ -57,7 +57,7 @@
     CHIPS.forEach(function (c) {
       var n = chipCount(c);
       if (c.key !== 'all' && !n) return;
-      chips.appendChild(el('button', { class: 'chip', type: 'button', 'aria-pressed': state.chip === c.key ? 'true' : 'false',
+      chips.appendChild(el('button', { class: 'chip', type: 'button', 'data-chip': c.key, 'aria-pressed': state.chip === c.key ? 'true' : 'false',
         onclick: function () { state.chip = c.key; state.shown = O.config.PAGE_SIZE; history.replaceState(null, '', c.key === 'all' ? location.pathname : '#' + c.key); syncChips(); render(); } },
         c.label, el('span', { class: 'n', text: String(n) })));
     });

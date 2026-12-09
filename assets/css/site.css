@@ -164,6 +164,19 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: n
 .chip { flex: none; border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; min-height: 42px;
   font-weight: 700; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .chip .n { font-weight: 400; color: var(--ink-3); font-size: 0.85em; }
+/* Each category chip carries the same colour as the left edge of its posts. */
+.chip[data-chip="job"] { --chip-c: var(--s-job); }
+.chip[data-chip="exams"] { --chip-c: var(--s-b1); }
+.chip[data-chip="admissions"] { --chip-c: var(--s-b2); }
+.chip[data-chip="scholarships"] { --chip-c: var(--s-b3); }
+.chip[data-chip="internships"] { --chip-c: var(--s-b4); }
+.chip[data-chip="guidance"] { --chip-c: var(--s-c); }
+.chip[data-chip="news"] { --chip-c: var(--s-d1); }
+.chip[data-chip]:not([data-chip="all"])::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--chip-c); margin-right: -2px; }
+.chip[data-chip]:not([data-chip="all"]) { border-color: color-mix(in srgb, var(--chip-c) 45%, var(--line)); }
+.chip[data-chip][aria-pressed="true"] { border-color: var(--navy); }
+.chip[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--surface); }
 .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
 .chip[aria-pressed="true"] .n { color: #cfd8ff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip[aria-pressed="true"] { color: #0e1430; } }
