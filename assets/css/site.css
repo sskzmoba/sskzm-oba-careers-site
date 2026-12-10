@@ -151,7 +151,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: n
 /* ---------- Bulletin page ---------- */
 .board-head { padding: 26px 0 8px; }
 .board-head p { color: var(--ink-2); margin: 8px 0 0; max-width: 60ch; }
+.board-head p.tagline { color: var(--ink); font-weight: 600; font-size: 1.08em; line-height: 1.4; }
 .board-head p.credit { margin-top: 4px; font-size: .95em; }
+.tip { color: var(--ink-2); font-size: .95em; margin: 14px 0 8px; }
+.tip b { color: var(--ink); }
 .board-head p.credit b { color: var(--ink); font-weight: 600; }
 .board-meta { color: var(--ink-3); font-size: 0.9rem; }
 
