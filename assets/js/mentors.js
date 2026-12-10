@@ -85,14 +85,17 @@
       // Links in our emails open a conversation (#t=...) or a tab (#questions).
       var h = location.hash, tm = h.match(/^#t=([\w-]+)/);
       if (!r.profile) { showTab('profile'); return; }
-      if (tm) { showTab('inbox'); openThread(decodeURIComponent(tm[1])); return; }
+      if (tm) { showTab('inbox'); openThread(decodeURIComponent(tm[1])); return; }   // showTab leaves #messages behind it, so Back returns to the list
       var want = null;
       TABS.forEach(function (t) { if (h === '#' + HASH[t] || h === '#' + t) want = t; });
       showTab(want || (r.unread ? 'inbox' : 'questions'));
     }).catch(function () {});
   }
-  function setUnread(n) { var b = $('#unread'); b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n || ''); }
-  function setQBadge(n) { var b = $('#qbadge'); b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n || ''); b.title = n ? n + ' waiting in your areas' : ''; }
+  function badge(sel, n, title) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (b) { b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n || ''); b.title = n && title ? n + ' ' + title : ''; });
+  }
+  function setUnread(n) { badge('#unread, #unread2', n, 'unread'); }
+  function setQBadge(n) { badge('#qbadge, #qbadge2', n, 'waiting in your areas'); }
 
   function showTab(name) {
     TABS.forEach(function (t) {
@@ -100,6 +103,7 @@
       $('#pane-' + t).hidden = t !== name;
     });
     history.replaceState(null, '', '#' + HASH[name]);
+    Array.prototype.forEach.call(document.querySelectorAll('.m-tabbar [data-tab]'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false'); });
     stopPoll();
     if (name !== 'inbox') openThreadId = null;
     if (name === 'questions') loadQuestions();
@@ -324,8 +328,25 @@
   // ---------- Messages: list on the left (wide screens) or on its own (phones) ----------
   var STATUS = { pending: 'Waiting for reply', active: 'Active', declined: 'Declined', closed: 'Closed', withdrawn: 'Withdrawn', expired: 'No reply', left: 'Member left' };
   function goThread(id) { showTab('inbox'); openThread(id); }
+  function backToList() {
+    if (history.state && history.state.thread) { history.back(); return; }   // popstate closes it
+    closeThreadView(); history.replaceState(null, '', '#messages'); loadInbox();
+  }
+  window.addEventListener('popstate', function (e) {
+    if (openThreadId && !(e.state && e.state.thread)) { closeThreadView(); history.replaceState(null, '', '#messages'); loadInbox(); }
+  });
+  // The open conversation fills the phone screen and follows the keyboard.
+  if (window.visualViewport) {
+    var fitChat = function () {
+      document.documentElement.style.setProperty('--vvh', window.visualViewport.height + 'px');
+      document.documentElement.style.setProperty('--vvtop', window.visualViewport.offsetTop + 'px');
+    };
+    window.visualViewport.addEventListener('resize', fitChat); window.visualViewport.addEventListener('scroll', fitChat); fitChat();
+  }
+  wide.addEventListener('change', function () { document.body.classList.toggle('chat-open', !!openThreadId && !wide.matches); });
   function closeThreadView() {
     openThreadId = null; stopPoll();
+    document.body.classList.remove('chat-open');
     $('#inbox-split').classList.remove('reading');
     O.clear($('#thread')).appendChild(el('div', { class: 'chat-empty' }, el('p', { text: 'Choose a conversation to read it here.' })));
   }
@@ -355,8 +376,10 @@
     Array.prototype.forEach.call(document.querySelectorAll('.inbox-item'), function (b) { b.classList.toggle('current', b.getAttribute('data-id') === id); });
     var box = O.clear($('#thread'));
     skeleton(box, 2);
-    history.replaceState(null, '', '#t=' + encodeURIComponent(id));
-    if (!wide.matches) window.scrollTo(0, $('#view-in').offsetTop);
+    // A history step of its own, so the phone's Back button returns to the list.
+    if (history.state && history.state.thread) history.replaceState({ thread: id }, '', '#t=' + encodeURIComponent(id));
+    else history.pushState({ thread: id }, '', '#t=' + encodeURIComponent(id));
+    if (!wide.matches) document.body.classList.add('chat-open');
     renderThread(id, true);
     startPoll();
   }
@@ -398,14 +421,18 @@
 
       var chat = el('div', { class: 'chat' });
       chat.appendChild(el('div', { class: 'chat-head' },
-        el('button', { class: 'chat-back', type: 'button', 'aria-label': 'Back to all conversations', onclick: function () { closeThreadView(); history.replaceState(null, '', '#messages'); loadInbox(); } }, '‹'),
+        el('button', { class: 'chat-back', type: 'button', 'aria-label': 'Back to all conversations', onclick: backToList }, '←'),
         el('div', { class: 'avatar', 'aria-hidden': 'true', text: initials(otherName) }),
         el('div', { class: 'chat-who' }, el('b', { text: otherName + (o && o.batch ? ' (' + o.batch + ')' : '') }),
           el('span', { text: t.topic + (t.kindLabel ? (/[?.!]$/.test(t.topic) ? ' ' : '. ') + t.kindLabel : '') })),
-        el('span', { class: 'status ' + t.status, text: STATUS[t.status] || t.status })));
+        el('span', { class: 'status ' + t.status, text: STATUS[t.status] || t.status }),
+        el('button', { class: 'chat-menu', type: 'button', 'aria-label': 'More options', 'aria-expanded': 'false', onclick: function () {
+          var open = chat.classList.toggle('menu-open'); this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        } }, '⋮')));
       if (t.role === 'mentor' && o && o.seeking) chat.appendChild(el('div', { class: 'chat-note' }, el('b', { text: 'Looking for: ' }), o.seeking));
       var cb = contactBox(o); if (cb) chat.appendChild(cb);
 
+      var prev = document.getElementById('msgs'), prevTop = prev ? prev.scrollTop : null;
       var msgs = el('div', { class: 'msgs', id: 'msgs' });
       var lastDay = '';
       r.messages.forEach(function (m) {
@@ -423,7 +450,10 @@
         if (t.status === 'active' && m.id) row.appendChild(el('button', { class: 'reply-btn', type: 'button', 'aria-label': 'Reply to this message', onclick: function () { setReply(id, m, otherName); } }, '↩ Reply'));
         msgs.appendChild(row);
       });
-      chat.appendChild(msgs);
+      var latest = el('button', { class: 'to-latest', type: 'button', 'aria-label': 'Go to the newest message', hidden: true,
+        onclick: function () { msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' }); } }, '↓');
+      msgs.addEventListener('scroll', function () { latest.hidden = msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 160; });
+      chat.appendChild(el('div', { class: 'msgs-wrap' }, msgs, latest));
 
       if (t.status === 'pending' && t.role === 'mentor') {
         var reply = el('textarea', { placeholder: 'Optional: a short reply (for example, a good time to talk)', maxlength: '2000', style: 'min-height:80px' });
@@ -464,6 +494,7 @@
       chat.appendChild(actions);
       box.appendChild(chat);
       if (scroll) msgs.scrollTop = msgs.scrollHeight;
+      else if (prevTop !== null) msgs.scrollTop = prevTop;      // a refresh keeps your place
       if (scroll) call('m_me').then(function (x) { if (x.success) { setUnread(x.unread); setQBadge(x.questionsForMe); } });   // badges catch up after reading
     }).catch(function () {});
   }
@@ -602,6 +633,9 @@
     $('#change-email').addEventListener('click', function () { $('#code-form').hidden = true; $('#login-form').hidden = false; loginErr(''); });
     $('#logout').addEventListener('click', function () { call('m_logout').catch(function () {}); O.store(TOKEN_KEY, null); me = null; showOut(); });
     TABS.forEach(function (t) { $('#tab-' + t).addEventListener('click', function () { showTab(t); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('.m-tabbar [data-tab]'), function (b) {
+      b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); window.scrollTo(0, 0); });
+    });
     var tq; $('#m-q').addEventListener('input', function () { clearTimeout(tq); tq = setTimeout(loadMentors, 350); });
     $('#m-field').addEventListener('change', loadMentors);
     $('#q-field').addEventListener('change', renderQuestions);
