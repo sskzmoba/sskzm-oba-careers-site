@@ -1,5 +1,6 @@
-// Mentors "Coming soon" page: point the life-membership link at the joining page.
+// Mentors "Coming soon" and FAQ pages: point the life-membership links at the joining page.
 (function () {
-  var a = document.getElementById('lm-link');
-  if (a && window.OBA && OBA.config && OBA.safeUrl) a.href = OBA.safeUrl(OBA.config.LIFE_MEMBERSHIP_URL) || '#';
+  if (!(window.OBA && OBA.config && OBA.safeUrl)) return;
+  var url = OBA.safeUrl(OBA.config.LIFE_MEMBERSHIP_URL) || '#';
+  Array.prototype.forEach.call(document.querySelectorAll('#lm-link, .lm-link'), function (a) { a.href = url; });
 })();

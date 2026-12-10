@@ -402,3 +402,17 @@ body.m-in .m-hero p, body.m-in .m-stats { display: none; }
 .themebtn { display: inline-grid; place-items: center; min-width: 46px; min-height: 40px; padding: 6px 10px; }
 .themebtn svg { width: 22px; height: 22px; }
 .themebtn + .textsize { margin-left: 8px; }
+
+/* Mentors questions and answers page */
+.faq section.panel { margin: 18px 0; scroll-margin-top: 76px; }
+.faq h3 { font-size: 1.12rem; margin: 20px 0 6px; }
+.faq section.panel h2 + h3 { margin-top: 4px; }
+.faq p, .faq li { color: var(--ink-2); }
+.faq b { color: var(--ink); }
+.faq ul { padding-left: 22px; margin: 8px 0; }
+.faq ul li { margin: 6px 0; }
+.faq .promise li { margin: 0; }
+.faq-toc { margin: 18px 0; }
+.faq-toc ol { margin: 0; padding-left: 24px; columns: 2 240px; column-gap: 24px; }
+.faq-toc li { padding: 5px 0; break-inside: avoid; }
+.faq-toc a { font-weight: 700; }
