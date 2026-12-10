@@ -51,8 +51,8 @@
         <ol class="howto">
           <li><div><b>Log in with your OBA email</b><span>Use the email the OBA has on record. We send you a 6-digit code; no password to remember.</span></div></li>
           <li><div><b>Say how you would like to take part</b><span>Offer guidance, ask for it, or both. Pick your areas and how much time you can give.</span></div></li>
-          <li><div><b>Find a mentor and send a short request</b><span>Choose one quick question, a few conversations, or regular guidance for a few months.</span></div></li>
-          <li><div><b>Talk here, at your own pace</b><span>Messages stay on this site. Share your mobile number only if and when you want to.</span></div></li>
+          <li><div><b>Ask a question, or pick a mentor</b><span>Post a question for all members to see, and up to 3 mentors can offer to help. Or choose a mentor from the list and write to them.</span></div></li>
+          <li><div><b>Talk privately, at your own pace</b><span>Each conversation is just between the two of you. Prefer the phone? Share your number and talk.</span></div></li>
         </ol>
       </div>
       <div class="panel" id="login-panel">
@@ -70,6 +70,7 @@
             <input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" placeholder="123456" style="font-size:1.4em;letter-spacing:.3em">
           </label>
           <button class="btn btn-primary btn-block" type="submit">Log in</button>
+          <p style="color:var(--ink-3);font-size:.92em;margin:10px 0 0">You stay signed in on this phone or computer for 30 days.</p>
           <button class="btn btn-ghost" type="button" id="change-email">Use a different email</button>
         </form>
         <div id="login-err" class="notice err" hidden style="margin-top:10px"></div>
@@ -79,7 +80,8 @@
     <div class="panel" style="margin-bottom:24px">
       <h2>Your privacy</h2>
       <ul class="promise">
-        <li><b>Only OBA life members</b> can see profiles or send messages. Nothing here is public.</li>
+        <li><b>Only OBA life members</b> can see profiles, questions or messages. Nothing here is public.</li>
+        <li><b>Questions are seen by all signed-in members,</b> with your name and batch, or with your name hidden until a mentor takes it if you prefer. The conversations that follow are private.</li>
         <li><b>Your email and phone stay private</b> unless you tap “Share my email” or “Share my mobile” in a conversation. Others see your name, batch and what you choose to write.</li>
         <li><b>Your mobile number is shared only by you,</b> one conversation at a time, and you can hide it again.</li>
         <li><b>Pause or leave any time.</b> Leaving deletes your profile and the messages you wrote.</li>
@@ -96,12 +98,21 @@
       <button class="btn btn-ghost" id="logout" type="button">Log out</button>
     </div>
     <div class="m-tabs" role="tablist" aria-label="Mentors">
-      <button role="tab" id="tab-find" aria-controls="pane-find" aria-selected="true">Find a mentor</button>
-      <button role="tab" id="tab-inbox" aria-controls="pane-inbox" aria-selected="false">Inbox <span class="badge" id="unread" hidden></span></button>
-      <button role="tab" id="tab-profile" aria-controls="pane-profile" aria-selected="false">My profile</button>
+      <button role="tab" id="tab-questions" aria-controls="pane-questions" aria-selected="true">Questions <span class="badge" id="qbadge" hidden></span></button>
+      <button role="tab" id="tab-find" aria-controls="pane-find" aria-selected="false">Mentors</button>
+      <button role="tab" id="tab-inbox" aria-controls="pane-inbox" aria-selected="false">Messages <span class="badge" id="unread" hidden></span></button>
+      <button role="tab" id="tab-profile" aria-controls="pane-profile" aria-selected="false">Profile</button>
     </div>
 
-    <section id="pane-find" role="tabpanel" aria-labelledby="tab-find">
+    <section id="pane-questions" role="tabpanel" aria-labelledby="tab-questions">
+      <button class="btn btn-primary btn-block btn-big" id="ask-open" type="button">Ask a question</button>
+      <p class="q-intro">All signed-in life members can see questions. Up to 3 mentors can offer to help with each, and every conversation after that is private.</p>
+      <div class="q-sections" id="q-sections" role="group" aria-label="Which questions to show"></div>
+      <label class="q-filter"><span>Area</span><select id="q-field"><option value="">All areas</option></select></label>
+      <div id="q-list" class="q-list" aria-live="polite"></div>
+    </section>
+
+    <section id="pane-find" role="tabpanel" aria-labelledby="tab-find" hidden>
       <div class="searchrow" style="margin-top:0">
         <label class="sr-only" for="m-q">Search mentors</label>
         <input type="search" id="m-q" placeholder="Search mentors">
@@ -121,8 +132,10 @@
     </section>
 
     <section id="pane-inbox" role="tabpanel" aria-labelledby="tab-inbox" hidden>
-      <div id="inbox"></div>
-      <div id="thread" hidden></div>
+      <div class="inbox-split" id="inbox-split">
+        <div id="inbox"></div>
+        <div id="thread"></div>
+      </div>
     </section>
 
     <section id="pane-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
@@ -133,8 +146,8 @@
         <fieldset style="border:0;padding:0;margin:0 0 16px">
           <legend style="font-weight:700;margin-bottom:8px">How would you like to take part?</legend>
           <div class="choice-grid">
-            <label class="choice"><input type="checkbox" id="p-mentor"><span><b>I can guide other Kazaks</b><br><span style="color:var(--ink-3)">You appear in “Find a mentor”.</span></span></label>
-            <label class="choice"><input type="checkbox" id="p-mentee"><span><b>I would like guidance</b><br><span style="color:var(--ink-3)">You can send requests to mentors.</span></span></label>
+            <label class="choice"><input type="checkbox" id="p-mentor"><span><b>I can guide other Kazaks</b><br><span style="color:var(--ink-3)">You appear in the list of mentors and can offer to help with questions.</span></span></label>
+            <label class="choice"><input type="checkbox" id="p-mentee"><span><b>I would like guidance</b><br><span style="color:var(--ink-3)">You can ask questions and write to mentors.</span></span></label>
           </div>
         </fieldset>
 
@@ -144,7 +157,7 @@
           <label class="field"><span>Organisation (optional)</span><input type="text" id="p-org" maxlength="100"></label>
           <label class="field"><span>City (optional)</span><input type="text" id="p-city" maxlength="60"></label>
           <div class="field"><span>I can help with</span><div class="checks" id="p-offers"></div></div>
-          <label class="field"><span>A few words for mentees (optional)</span><textarea id="p-bio" maxlength="800" style="min-height:100px" placeholder="Your path, what you enjoy helping with, the best time to reach you."></textarea></label>
+          <label class="field"><span>A few words for mentees (optional)</span><textarea id="p-bio" maxlength="800" style="min-height:100px" placeholder="Your path, what you enjoy helping with, the best time to reach you."></textarea><small class="mic-tip">Tip: tap the 🎤 on your keyboard to speak instead of typing.</small></label>
           <label class="field"><span>Time I can give</span>
             <select id="p-avail">
               <option>Quick questions only</option>
@@ -153,25 +166,29 @@
             </select></label>
           <div class="field"><span>How I like to talk</span><div class="checks" id="p-modes"></div></div>
           <label class="field"><span>How many people I can guide at a time</span><input type="number" id="p-cap" min="1" max="10" value="3" inputmode="numeric" style="max-width:120px"></label>
+          <label class="choice" style="margin-bottom:12px"><input type="checkbox" id="p-digest" checked>
+            <span><b>Weekly email</b><br><span style="color:var(--ink-3)">On Mondays, tell me if questions in my areas are waiting for a mentor. Just a count, never the questions themselves.</span></span></label>
+          <label class="choice promise-box" style="margin-bottom:16px"><input type="checkbox" id="p-promise">
+            <span><b>My promise as a mentor</b><br>I will be kind and respectful, keep conversations private, and never ask anyone for money, documents or personal favours. My name and batch will be shown on questions I offer to help with.</span></label>
         </div>
 
         <div id="mentee-fields">
           <label class="field"><span>What would you like guidance on?</span><textarea id="p-seeking" maxlength="500" style="min-height:90px" placeholder="e.g. Preparing for SSB, choosing a branch after Class 12, moving from the Army to a corporate job."></textarea>
-            <small>Mentors see this when you send them a request.</small></label>
+            <small>Only mentors you are talking to see this.</small><small class="mic-tip">Tip: tap the 🎤 on your keyboard to speak instead of typing.</small></label>
         </div>
 
         <label class="field"><span>Mobile number (optional)</span><input type="tel" id="p-phone" maxlength="20" autocomplete="tel" placeholder="+91 …">
           <small>Never shown to anyone unless you tap “Share my mobile” inside a conversation.</small></label>
 
         <label class="choice" style="margin-bottom:16px"><input type="checkbox" id="p-consent">
-          <span>I agree that OBA life members using this circle may see my name, batch and the details above, and that the OBA stores my messages here to run the service. My email and mobile number are shown only if I choose to share them in a conversation, and only to the other person in it. I can pause or delete my profile at any time. I understand this is a pilot: in 2027 it will be linked into the main OBA members' portal, and my profile will move or be linked with it. Messages are deleted 12 months after a conversation ends.</span></label>
+          <span>I agree that OBA life members using this circle may see my name, batch and the details above, and that the OBA stores my messages here to run the service. My email and mobile number are shown only if I choose to share them in a conversation, and only to the other person in it. Questions I post on the board are seen by all signed-in life members, with my name unless I choose to hide it, until 60 days after they are answered. I can pause or delete my profile at any time. I understand this is a pilot: in 2027 it will be linked into the main OBA members' portal, and my profile will move or be linked with it. Messages are deleted 12 months after a conversation ends.</span></label>
 
         <button class="btn btn-primary btn-block" type="submit">Save my profile</button>
         <div id="profile-msg" style="margin-top:10px"></div>
       </form>
       <div class="panel" id="profile-actions" style="margin:16px 0 24px" hidden>
         <h2>Pause or leave</h2>
-        <p style="color:var(--ink-2)">Pausing hides you from “Find a mentor”; your conversations stay. Leaving deletes your profile and every message you wrote.</p>
+        <p style="color:var(--ink-2)">Pausing hides you from the list of mentors, and you cannot take new questions; your conversations stay. Leaving deletes your profile and every message you wrote.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn" id="pause" type="button">Pause my listing</button>
           <button class="btn" id="delete-me" type="button" style="color:var(--red)">Delete my profile</button>
@@ -190,11 +207,41 @@
       <legend style="font-weight:700;margin-bottom:8px">What are you asking for?</legend>
       <div class="choice-grid" id="req-kinds"></div>
     </fieldset>
-    <label class="field"><span>Your note to the mentor</span><textarea id="req-msg" maxlength="2000" placeholder="Two lines about you, and your question."></textarea></label>
+    <label class="field"><span>Your note to the mentor</span><textarea id="req-msg" maxlength="2000" placeholder="Two lines about you, and your question."></textarea><small class="mic-tip">Tip: tap the 🎤 on your keyboard to speak instead of typing.</small></label>
     <div id="req-err" class="notice err" hidden style="margin-bottom:10px"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button class="btn" value="cancel" formnovalidate>Cancel</button>
       <button class="btn btn-primary" id="req-send" value="send">Send request</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="ask-dlg" aria-labelledby="ask-h">
+  <form class="inner" id="ask-form" method="dialog" novalidate>
+    <p class="ask-step" id="ask-stepno">Step 1 of 3</p>
+    <div id="ask-1">
+      <h2 id="ask-h">Which area is your question about?</h2>
+      <div class="ask-fields" id="ask-fields" role="radiogroup" aria-labelledby="ask-h"></div>
+    </div>
+    <div id="ask-2" hidden>
+      <h2>Write your question</h2>
+      <p style="color:var(--ink-2);margin:0 0 10px">Say your batch, what you are doing now, and one clear question.</p>
+      <label class="field"><span class="sr-only">Your question</span>
+        <textarea id="ask-body" maxlength="1500" style="min-height:150px" placeholder="For example: I am in 2nd year B.Tech at NIT Calicut. Is an MS in Germany worth it, or should I work for two years first?"></textarea>
+        <small class="mic-tip">Tip: tap the 🎤 on your keyboard to speak instead of typing.</small></label>
+    </div>
+    <div id="ask-3" hidden>
+      <h2>Show your name with it?</h2>
+      <div class="choice-grid" role="radiogroup" aria-label="Show your name">
+        <label class="choice"><input type="radio" name="ask-name" value="show" checked><span><b>Yes, show my name and batch</b><br><span style="color:var(--ink-3)">Mentors are more likely to help someone they can place.</span></span></label>
+        <label class="choice"><input type="radio" name="ask-name" value="hide"><span><b>Hide my name for now</b><br><span style="color:var(--ink-3)">Only your batch is shown. A mentor sees your name once they offer to help.</span></span></label>
+      </div>
+      <div class="q-card q-preview" id="ask-preview"></div>
+    </div>
+    <div id="ask-err" class="notice err" hidden style="margin:10px 0"></div>
+    <div class="ask-nav">
+      <button class="btn" type="button" id="ask-back">Cancel</button>
+      <button class="btn btn-primary" type="button" id="ask-next">Next</button>
     </div>
   </form>
 </dialog>
