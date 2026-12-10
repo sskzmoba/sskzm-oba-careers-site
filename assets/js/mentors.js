@@ -550,9 +550,8 @@
     checks('#p-offers', options.offers, p.offers || [], 'offers');
     checks('#p-modes', options.modes, p.modes || [], 'modes');
     $('#p-headline').value = p.headline || ''; $('#p-org').value = p.organisation || ''; $('#p-city').value = p.city || '';
-    $('#p-bio').value = p.bio || ''; $('#p-seeking').value = p.seeking || ''; $('#p-phone').value = p.phone || '';
+    $('#p-bio').value = p.bio || ''; $('#p-phone').value = p.phone || '';
     $('#p-cap').value = p.capacity || 3;
-    if (p.availability) $('#p-avail').value = p.availability;
     $('#p-digest').checked = me.profile ? p.digest !== false : true;
     $('#p-promise').checked = !!p.promised;
     $('#p-consent').checked = !!me.profile;
@@ -562,11 +561,16 @@
   }
   function toggleSections() {
     $('#mentor-fields').hidden = !$('#p-mentor').checked;
-    $('#mentee-fields').hidden = !$('#p-mentee').checked;
   }
   function saveProfile(e) {
     e.preventDefault();
     var msg = O.clear($('#profile-msg'));
+    var problem = !$('#p-mentor').checked && !$('#p-mentee').checked ? 'Please choose how you would like to take part.'
+      : $('#p-mentor').checked && !picked('#p-fields').length ? 'Please pick at least one area you can guide in.'
+      : $('#p-mentor').checked && !$('#p-headline').value.trim() ? 'Please write one line about yourself, so Kazaks know who you are.'
+      : $('#p-mentor').checked && !$('#p-promise').checked ? 'Please tick the mentor promise.'
+      : !$('#p-consent').checked ? 'Please tick the box to agree, at the bottom.' : '';
+    if (problem) { msg.appendChild(el('p', { class: 'notice err', text: problem })); return; }
     var body = {
       consent: $('#p-consent').checked,
       promise: $('#p-mentor').checked ? $('#p-promise').checked : false,
@@ -574,7 +578,7 @@
         is_mentor: $('#p-mentor').checked, is_mentee: $('#p-mentee').checked,
         fields: picked('#p-fields'), offers: picked('#p-offers'), modes: picked('#p-modes'),
         headline: $('#p-headline').value, organisation: $('#p-org').value, city: $('#p-city').value, bio: $('#p-bio').value,
-        availability: $('#p-avail').value, capacity: $('#p-cap').value, seeking: $('#p-seeking').value, phone: $('#p-phone').value,
+        availability: '', capacity: $('#p-cap').value, seeking: '', phone: $('#p-phone').value,
         digest: $('#p-digest').checked
       }
     };

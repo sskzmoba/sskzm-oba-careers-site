@@ -141,47 +141,39 @@
     <section id="pane-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
       <form id="profile-form" class="panel" novalidate>
         <h2 id="profile-h">Your mentors profile</h2>
-        <p style="color:var(--ink-2)" id="profile-intro">Your name and batch come from the OBA records. Everything else is up to you.</p>
+        <p style="color:var(--ink-2)" id="profile-intro">Your name and batch come from the OBA records. It takes a minute.</p>
 
         <fieldset style="border:0;padding:0;margin:0 0 16px">
-          <legend style="font-weight:700;margin-bottom:8px">How would you like to take part?</legend>
+          <legend style="font-weight:700;margin-bottom:8px">How would you like to take part? <span style="font-weight:400;color:var(--ink-3)">(one or both)</span></legend>
           <div class="choice-grid">
-            <label class="choice"><input type="checkbox" id="p-mentor"><span><b>I can guide other Kazaks</b><br><span style="color:var(--ink-3)">You appear in the list of mentors and can offer to help with questions.</span></span></label>
-            <label class="choice"><input type="checkbox" id="p-mentee"><span><b>I would like guidance</b><br><span style="color:var(--ink-3)">You can ask questions and write to mentors.</span></span></label>
+            <label class="choice"><input type="checkbox" id="p-mentee"><span><b>I would like guidance</b><br><span style="color:var(--ink-3)">Ask questions and write to mentors.</span></span></label>
+            <label class="choice"><input type="checkbox" id="p-mentor"><span><b>I can guide other Kazaks</b><br><span style="color:var(--ink-3)">Be listed as a mentor and help with questions.</span></span></label>
           </div>
         </fieldset>
 
-        <div id="mentor-fields">
+        <div id="mentor-fields" class="mentor-fields">
           <div class="field"><span>Areas you can guide in (up to 4)</span><div class="checks" id="p-fields"></div></div>
           <label class="field"><span>One line about you</span><input type="text" id="p-headline" maxlength="100" placeholder="e.g. Retired Colonel, now in HR at an IT firm in Kochi"></label>
-          <label class="field"><span>Organisation (optional)</span><input type="text" id="p-org" maxlength="100"></label>
-          <label class="field"><span>City (optional)</span><input type="text" id="p-city" maxlength="60"></label>
-          <div class="field"><span>I can help with</span><div class="checks" id="p-offers"></div></div>
-          <label class="field"><span>A few words for mentees (optional)</span><textarea id="p-bio" maxlength="800" style="min-height:100px" placeholder="Your path, what you enjoy helping with, the best time to reach you."></textarea><small class="mic-tip">Tip: tap the 🎤 on your keyboard to speak instead of typing.</small></label>
-          <label class="field"><span>Time I can give</span>
-            <select id="p-avail">
-              <option>Quick questions only</option>
-              <option>About an hour a month</option>
-              <option>A few hours a month</option>
-            </select></label>
-          <div class="field"><span>How I like to talk</span><div class="checks" id="p-modes"></div></div>
-          <label class="field"><span>How many people I can guide at a time</span><input type="number" id="p-cap" min="1" max="10" value="3" inputmode="numeric" style="max-width:120px"></label>
-          <label class="choice" style="margin-bottom:12px"><input type="checkbox" id="p-digest" checked>
-            <span><b>Weekly email</b><br><span style="color:var(--ink-3)">On Mondays, tell me if questions in my areas are waiting for a mentor. Just a count, never the questions themselves.</span></span></label>
-          <label class="choice promise-box" style="margin-bottom:16px"><input type="checkbox" id="p-promise">
+          <label class="choice promise-box" style="margin-bottom:14px"><input type="checkbox" id="p-promise">
             <span><b>My promise as a mentor</b><br>I will be kind and respectful, keep conversations private, and never ask anyone for money, documents or personal favours. My name and batch will be shown on questions I offer to help with.</span></label>
-        </div>
-
-        <div id="mentee-fields">
-          <label class="field"><span>What would you like guidance on?</span><textarea id="p-seeking" maxlength="500" style="min-height:90px" placeholder="e.g. Preparing for SSB, choosing a branch after Class 12, moving from the Army to a corporate job."></textarea>
-            <small>Only mentors you are talking to see this.</small><small class="mic-tip">Tip: tap the 🎤 on your keyboard to speak instead of typing.</small></label>
+          <details class="more" id="p-more">
+            <summary>Add more so Kazaks know you better <span>(optional)</span></summary>
+            <label class="field"><span>Organisation</span><input type="text" id="p-org" maxlength="100"></label>
+            <label class="field"><span>City</span><input type="text" id="p-city" maxlength="60"></label>
+            <div class="field"><span>I can help with</span><div class="checks" id="p-offers"></div></div>
+            <label class="field"><span>A few words about yourself</span><textarea id="p-bio" maxlength="800" style="min-height:100px" placeholder="Your path, what you enjoy helping with, the best time to reach you."></textarea><small class="mic-tip">Tip: tap the 🎤 on your keyboard to speak instead of typing.</small></label>
+            <div class="field"><span>How I like to talk</span><div class="checks" id="p-modes"></div></div>
+            <label class="field"><span>How many people I can guide at a time</span><input type="number" id="p-cap" min="1" max="10" value="3" inputmode="numeric" style="max-width:120px"><small>3 unless you change it.</small></label>
+            <label class="choice"><input type="checkbox" id="p-digest" checked>
+              <span><b>Weekly email</b><br><span style="color:var(--ink-3)">On Mondays, tell me if questions in my areas are waiting for a mentor. Just a count, never the questions.</span></span></label>
+          </details>
         </div>
 
         <label class="field"><span>Mobile number (optional)</span><input type="tel" id="p-phone" maxlength="20" autocomplete="tel" placeholder="+91 …">
-          <small>Never shown to anyone unless you tap “Share my mobile” inside a conversation.</small></label>
+          <small>Never shown to anyone unless you tap “Share my mobile” in a conversation.</small></label>
 
         <label class="choice" style="margin-bottom:16px"><input type="checkbox" id="p-consent">
-          <span>I agree that OBA life members using this circle may see my name, batch and the details above, and that the OBA stores my messages here to run the service. My email and mobile number are shown only if I choose to share them in a conversation, and only to the other person in it. Questions I post on the board are seen by all signed-in life members, with my name unless I choose to hide it, until 60 days after they are answered. I can pause or delete my profile at any time. I understand this is a pilot: in 2027 it will be linked into the main OBA members' portal, and my profile will move or be linked with it. Messages are deleted 12 months after a conversation ends.</span></label>
+          <span>I agree to take part in this pilot. Signed-in OBA life members can see my name, batch, profile and the questions I post. My email and mobile are shown only if I share them in a conversation. I can pause or delete everything at any time. The pilot will be linked into the OBA members' portal in 2027. <a href="../privacy.html" target="_blank" rel="noopener">How we handle your information</a></span></label>
 
         <button class="btn btn-primary btn-block" type="submit">Save my profile</button>
         <div id="profile-msg" style="margin-top:10px"></div>

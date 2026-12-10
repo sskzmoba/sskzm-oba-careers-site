@@ -521,3 +521,7 @@ body.m-in .m-hero p, body.m-in .m-stats { display: none; }
 .ask-nav .btn { min-height: 52px; flex: 1; }
 .ask-nav .btn-primary { flex: 2; }
 .promise-box { background: color-mix(in srgb, var(--navy) 5%, var(--surface)); }
+.more { border: 1.5px dashed var(--line); border-radius: 12px; padding: 0 14px; margin-bottom: 16px; }
+.more summary { cursor: pointer; font-weight: 700; padding: 14px 0; min-height: 48px; color: var(--navy); }
+.more summary span { font-weight: 400; color: var(--ink-3); }
+.more[open] { padding-bottom: 14px; }
