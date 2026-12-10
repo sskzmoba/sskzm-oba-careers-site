@@ -468,20 +468,23 @@
       }
 
       var actions = el('div', { class: 'chat-actions' });
-      if (t.status === 'active') actions.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () {
+      // Sharing stays in sight (seniors would not look in a menu); Close and Report sit behind the ⋮ on phones.
+      var share = el('div', { class: 'chat-share' });
+      if (t.status === 'active') share.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () {
         call('m_sharePhone', { threadId: id, share: !t.i_shared_phone }).then(function (x) {
           if (!x.success) { O.toast(x.message); if (x.code === 'nophone') showTab('profile'); return; }
           O.toast(x.shared ? 'Your mobile number is now visible to ' + firstName(otherName) + '.' : 'Your mobile number is hidden again.');
           renderThread(id);
         });
-      } }, t.i_shared_phone ? 'Hide my mobile' : 'Share my mobile'));
-      if (t.status === 'active') actions.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () {
+      } }, t.i_shared_phone ? '📞 Hide my mobile' : '📞 Share my mobile'));
+      if (t.status === 'active') share.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () {
         call('m_shareEmail', { threadId: id, share: !t.i_shared_email }).then(function (x) {
           if (!x.success) { O.toast(x.message); return; }
           O.toast(x.shared ? 'Your email' + (t.my_email ? ' (' + t.my_email + ')' : '') + ' is now visible to ' + firstName(otherName) + '.' : 'Your email is hidden again.');
           renderThread(id);
         });
-      } }, t.i_shared_email ? 'Hide my email' : 'Share my email'));
+      } }, t.i_shared_email ? '✉ Hide my email' : '✉ Share my email'));
+      if (share.children.length) chat.insertBefore(share, chat.querySelector('.msgs-wrap'));
       if (t.status === 'active' || t.status === 'pending') actions.appendChild(el('button', { class: 'btn', type: 'button', onclick: function () {
         if (!confirm(t.status === 'pending' && t.role === 'mentee' ? 'Withdraw this request?' : 'Close this conversation? You can always start a new one later.')) return;
         call('m_close', { threadId: id }).then(function () { renderThread(id); });
