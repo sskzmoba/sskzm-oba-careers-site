@@ -151,7 +151,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: n
 /* ---------- Bulletin page ---------- */
 .board-head { padding: 26px 0 8px; }
 .board-head p { color: var(--ink-2); margin: 8px 0 0; max-width: 60ch; }
-.board-head p.tagline { color: var(--ink); font-weight: 600; font-size: 1.08em; line-height: 1.4; }
+.board-head p.tagline { color: var(--ink); font-weight: 600; font-size: 1.08em; line-height: 1.4; text-wrap: balance; }
 .board-head p.credit { margin-top: 4px; font-size: .95em; }
 .tip { color: var(--ink-2); font-size: .95em; margin: 14px 0 8px; }
 .tip b { color: var(--ink); }
@@ -198,7 +198,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--sky); outline: n
   .filters { display: none; }
   .filters.open { display: block; }
 }
-@media (min-width: 980px) { .filter-toggle { display: none; } .filters { position: sticky; top: 76px; } }
+@media (min-width: 980px) { .filter-toggle, .tip { display: none; } .filters { position: sticky; top: 76px; } }
 
 .share-strip { display: flex; align-items: center; gap: 14px; background: var(--navy); color: #fff; border-radius: var(--radius-lg); padding: 16px 18px; }
 .share-strip p { margin: 0; flex: 1; }
