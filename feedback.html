@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feedback: SSKZM Alumni Careers</title>
+<meta name="description" content="Tell the SSKZM alumni volunteers what you think of the Careers bulletin.">
+<meta name="theme-color" content="#16235c">
+<meta property="og:title" content="SSKZM Alumni Careers">
+<meta property="og:description" content="Open jobs, exams, scholarships and admissions for Kazaks. Share a notice in a minute.">
+<meta property="og:image" content="assets/img/school-900.jpg">
+<link rel="icon" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/atkinson-next-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/img/oba-logo-96.png" alt="" width="40" height="40">
+      <span><b>Careers &amp; Mentors</b><small>SSKZM Old Boys Association</small></span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="index.html">Bulletin</a>
+      <a href="share.html">Share a notice</a>
+      <a href="mentors.html">Mentors</a>
+    </nav>
+    <button class="textsize" id="textsize" type="button" aria-pressed="false" aria-label="Make text bigger">A+</button>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="board-head">
+    <h1>Tell us what you think</h1>
+  </section>
+  <div class="panel fb-about">
+    <p>Careers is <b>by Kazaks, for Kazaks</b>: the alumni of Sainik School Kazhakootam and their families. It is also open to the public, so anyone may use it.</p>
+    <p>It is a voluntary service of SSKZMOBA and free to use. The site was built in-house, the notices are gathered by alumni volunteers, and the small cost of turning them into clear posts is met from alumni funds, as part of the OBA's members' portal. It is put up for anyone looking for jobs and opportunities, at every level and in every field.</p>
+    <p>We check the notices, but we cannot promise every detail is right, and the OBA cannot take responsibility for decisions made on them. Always confirm on the official website before you apply.</p>
+    <p>Every message is read by the volunteers, and we act on what we can.</p>
+  </div>
+
+  <form class="panel" id="fb-form" novalidate>
+    <h2>Your feedback</h2>
+    <label class="field"><span>Your message</span>
+      <textarea id="fb-msg" maxlength="1000" style="min-height:140px" placeholder="What works, what does not, what you would like to see."></textarea>
+      <small><span id="fb-count">0</span> of 1000 characters. Text only.</small><small class="mic-tip">Tip: tap the 🎤 on your keyboard to speak instead of typing.</small></label>
+
+    <fieldset class="field fb-stars-set">
+      <legend>Your rating <span class="fb-opt">(optional)</span></legend>
+      <div class="fb-stars" id="fb-stars" role="radiogroup" aria-label="Rating out of 5"></div>
+    </fieldset>
+
+    <label class="field"><span>Your name <span class="fb-opt">(optional)</span></span><input type="text" id="fb-name" maxlength="60" autocomplete="name"></label>
+    <label class="field"><span>Your email <span class="fb-opt">(optional, only if you would like a reply)</span></span><input type="email" id="fb-email" maxlength="100" autocomplete="email" inputmode="email">
+      <small>Never shown on the site.</small></label>
+    <label class="field"><span>You are <span class="fb-opt">(optional)</span></span>
+      <select id="fb-who"><option value="">Prefer not to say</option><option value="kazak">A Kazak (SSKZM alumnus)</option><option value="family">Family of a Kazak</option><option value="other">Someone else</option></select></label>
+    <label class="choice" style="margin-bottom:14px"><input type="checkbox" id="fb-show">
+      <span>You may show my message on this page, with my first name only. <span style="color:var(--ink-3)">The volunteers choose which ones to show.</span></span></label>
+    <label class="fb-trap" aria-hidden="true">Leave this empty <input type="text" id="fb-website" tabindex="-1" autocomplete="off"></label>
+    <button class="btn btn-primary btn-block" type="submit" id="fb-send">Send feedback</button>
+    <div id="fb-msgbox" style="margin-top:10px"></div>
+  </form>
+
+  <section id="fb-wall-wrap" hidden>
+    <h2>What people say</h2>
+    <div class="fb-wall" id="fb-wall"></div>
+  </section>
+</main>
+<footer class="site wrap">
+  <p>Need help? Write to <a data-help-email href="#"></a>. <a href="feedback.html">Feedback</a>. <a href="privacy.html">Privacy</a></p>
+</footer>
+
+<nav class="tabbar" aria-label="Main">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Bulletin</a>
+  <a href="share.html" class="tab-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Share</a>
+  <a href="mentors.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>Mentors</a>
+</nav>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/feedback.js"></script>
+<!-- Cloudflare Web Analytics: cookieless, no personal data -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7888b7c2617b491b97113d1d79fded4a"}'></script>
+</body>
+</html>
