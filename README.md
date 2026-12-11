@@ -38,7 +38,7 @@ displays what the backend returns.
 
 - **Change the help email or the life-membership link:** edit `assets/js/config.js`.
 - **Change wording:** edit the text in the `.html` files directly.
-- **Backend moved to a new deployment:** paste the new `/exec` URL into `API_URL` in `assets/js/config.js`. If its address no longer starts with `script.google.com`, also update `connect-src` in `_headers`, or the site cannot reach it.
+- **Backend moved to a new deployment:** paste the new `/exec` URL into `API_URL` in `assets/js/config.js` **and** `BACKEND_URL` in `wrangler.jsonc`. If its address no longer starts with `script.google.com`, also update `connect-src` in `_headers`, or the site cannot reach it.
 - **Added a new script file:** load it with `<script src=...>`. Scripts written inside the HTML page are blocked by `_headers`.
 - **Links between pages** use the short address (`share`, `mentors`, `./` for the bulletin), not `share.html`: Cloudflare would redirect the `.html` form, which costs every tap an extra trip.
 - **Changed a style or script and it does not show:** phones keep styles and scripts for 10 minutes (`_headers`). Wait, or reload twice.

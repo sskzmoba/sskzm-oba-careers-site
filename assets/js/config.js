@@ -5,7 +5,8 @@
 window.OBA_CONFIG = {
   // The Apps Script web app (careers backend, owned by sskzmobakazak).
   // This is the deployment ID listed in the backend README. If a new
-  // deployment is ever made, paste its /exec URL here.
+  // deployment is ever made, paste its /exec URL here, and also into
+  // BACKEND_URL in wrangler.jsonc (the Cloudflare copy of the posts).
   API_URL: 'https://script.google.com/macros/s/AKfycbzDEKB1oK4-gK2Mgxwuuh-9HALLsieKQYKzvE8legLUD2iMvsYuZwgEdlPOaCcfFg2f/exec',
 
   // Where people can ask for help (shown in the footer and on errors).

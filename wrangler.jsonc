@@ -7,6 +7,10 @@
   "name": "sskzm-alumni-careers",
   "compatibility_date": "2026-12-01",
   "main": "worker.js",
+  // Backend address for worker.js. Must match API_URL in assets/js/config.js.
+  "vars": {
+    "BACKEND_URL": "https://script.google.com/macros/s/AKfycbzDEKB1oK4-gK2Mgxwuuh-9HALLsieKQYKzvE8legLUD2iMvsYuZwgEdlPOaCcfFg2f/exec"
+  },
   "assets": {
     "directory": "./",
     "binding": "ASSETS",

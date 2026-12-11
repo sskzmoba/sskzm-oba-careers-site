@@ -11,10 +11,16 @@
 // the bulletin). Nothing is stored except that list. Sharing, reports,
 // feedback and Mentors still go straight to the backend.
 //
+// Taking a post down urgently: after hiding it in the backend, purge
+// https://careers.sskzmoba.org/api/read in Cloudflare (Caching >
+// Configuration > Purge by URL), or it can show for about 2 more minutes
+// (up to a day if the backend is failing). See the operations manual.
+//
 // To switch it off: set EDGE_READ_URL to '' in assets/js/config.js (the
 // site then asks the backend directly), or remove "main" from wrangler.jsonc.
 
-const BACKEND = 'https://script.google.com/macros/s/AKfycbzDEKB1oK4-gK2Mgxwuuh-9HALLsieKQYKzvE8legLUD2iMvsYuZwgEdlPOaCcfFg2f/exec';
+// The backend address is BACKEND_URL in wrangler.jsonc ("vars"). It must
+// match API_URL in assets/js/config.js: change both together.
 const FRESH_SECONDS = 120;        // older than this: send it, and refresh in the background
 const KEEP_SECONDS = 86400;       // the copy is kept at most a day
 const inflight = {};              // one refresh at a time per Cloudflare server
@@ -30,21 +36,21 @@ export default {
     const hit = await cache.match(key);
     if (hit) {
       const age = (Date.now() - Number(hit.headers.get('x-fetched-at') || 0)) / 1000;
-      if (age > FRESH_SECONDS) ctx.waitUntil(refresh(key, cache).catch(() => {}));
+      if (age > FRESH_SECONDS) ctx.waitUntil(refresh(env, key, cache).catch(() => {}));
       return json(await hit.text(), 200, age > FRESH_SECONDS ? 'stale' : 'hit');
     }
     try {
-      return json(await refresh(key, cache), 200, 'miss');
+      return json(await refresh(env, key, cache), 200, 'miss');
     } catch (e) {
       return json('{"success":false,"message":"The posts could not be loaded. Please try again."}', 502, 'error');
     }
   }
 };
 
-function refresh(key, cache) {
+function refresh(env, key, cache) {
   if (!inflight.read) {
     inflight.read = (async () => {
-      const r = await fetch(BACKEND + '?action=read', { redirect: 'follow' });
+      const r = await fetch(env.BACKEND_URL + '?action=read', { redirect: 'follow' });
       const text = await r.text();
       let ok = false;
       try { ok = JSON.parse(text).success === true; } catch (e) { ok = false; }
