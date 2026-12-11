@@ -28,15 +28,20 @@
   }
 
   function load() {
-    var want = readHash();
-    O.apiGet({ action: 'read' }).then(function (data) {
-      if (!data || !data.success) throw new Error((data && data.message) || 'No data');
-      state.all = data.entries || [];
+    var want = readHash(), shown = null, focused = false;
+    // Called twice on a repeat visit: first with the copy saved on this phone,
+    // then with the fresh list (redrawn only if something changed).
+    O.loadPosts(function (data, saved, err) {
+      if (!data) { $('#meta').textContent += ' Could not refresh: showing the posts saved on this phone.'; return; }
+      var sig = (data.published_at || '') + '|' + (data.entries || []).length;
       var when = data.published_at ? O.ago(Date.parse(data.published_at)) : null;
-      $('#meta').textContent = state.all.length + ' open post' + (state.all.length === 1 ? '' : 's') + (when ? ', last added ' + when : '') + '.';
+      $('#meta').textContent = (data.entries || []).length + ' open post' + ((data.entries || []).length === 1 ? '' : 's') + (when ? ', last added ' + when : '') + '.' + (saved ? ' Checking for new posts…' : '');
+      if (sig === shown) return;
+      shown = sig;
+      state.all = data.entries || [];
       buildFilters();
       render();
-      if (want.post) focusPost(want.post);
+      if (want.post && !focused) { focused = true; focusPost(want.post); }
     }).catch(function () {
       $('#meta').textContent = '';
       var list = O.clear($('#list'));
@@ -115,7 +120,7 @@
       list.appendChild(el('div', { class: 'empty' },
         el('h3', { text: state.all.length ? 'Nothing matches these filters' : 'No open posts right now' }),
         el('p', { text: state.all.length ? 'Try fewer words, or clear the filters.' : 'New posts are added every morning. You can also share one yourself.' }),
-        state.all.length ? el('button', { class: 'btn', type: 'button', onclick: resetFilters }, 'Clear filters') : el('a', { class: 'btn btn-primary', href: 'share.html' }, 'Share a notice')));
+        state.all.length ? el('button', { class: 'btn', type: 'button', onclick: resetFilters }, 'Clear filters') : el('a', { class: 'btn btn-primary', href: 'share' }, 'Share a notice')));
       $('#more').hidden = true;
       return;
     }

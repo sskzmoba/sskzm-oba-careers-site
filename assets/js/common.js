@@ -50,6 +50,41 @@
     try { if (val === undefined) return localStorage.getItem(key); if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) {}
     return null;
   }
+  // ---------- Posts: the copy saved on this phone first, then the fresh list ----------
+  // The last list is kept in this browser (public posts only) so the bulletin
+  // shows at once on the next visit; the fresh list replaces it a moment later.
+  // The fresh list comes from the copy Cloudflare keeps (/api/read, a few
+  // minutes old at most), or straight from the backend if that is missing or
+  // just after you shared a notice.
+  var POSTS_KEY = 'oba_posts_v1', POSTS_MAX_AGE = 7 * 86400000;
+  function fetchPosts() {
+    var direct = function () { return window.OBA.apiGet({ action: 'read' }); };
+    var edge = C.EDGE_READ_URL;
+    var fresh = false;
+    try { fresh = !!sessionStorage.getItem('oba_fresh'); sessionStorage.removeItem('oba_fresh'); } catch (e) {}
+    if (!edge || fresh) return direct();
+    return fetch(edge, { credentials: 'omit' }).then(function (r) {
+      if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) throw new Error('edge');
+      return r.json();
+    }).then(function (d) { if (!d || !d.success) throw new Error('edge'); return d; }).catch(direct);
+  }
+  function loadPosts(cb) {
+    var saved = null;
+    try { saved = JSON.parse(store(POSTS_KEY) || 'null'); } catch (e) {}
+    var hadSaved = !!(saved && saved.data && saved.data.success && Date.now() - saved.at < POSTS_MAX_AGE);
+    if (hadSaved) {
+      var d0 = new Date(), today = d0.getFullYear() + '-' + ('0' + (d0.getMonth() + 1)).slice(-2) + '-' + ('0' + d0.getDate()).slice(-2);
+      saved.data.entries = (saved.data.entries || []).filter(function (e) { return !e.expiry_date || e.expiry_date >= today; });   // a saved copy may be days old
+      cb(saved.data, true);
+    }
+    return fetchPosts().then(function (d) {
+      if (!d || !d.success) throw new Error((d && d.message) || 'No data');
+      try { localStorage.setItem(POSTS_KEY, JSON.stringify({ at: Date.now(), data: d })); } catch (e) { store(POSTS_KEY, null); }
+      cb(d, false);
+    }).catch(function (err) { if (!hadSaved) throw err; cb(null, false, err); });
+  }
+  function freshPostsNext() { try { sessionStorage.setItem('oba_fresh', '1'); } catch (e) {} }
+
   function deviceId() {
     var id = store('oba_device');
     if (!id) { id = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36); store('oba_device', id); }
@@ -188,7 +223,7 @@
     Array.prototype.slice.call(document.querySelectorAll('[data-help-email]')).forEach(function (h) { h.textContent = C.HELP_EMAIL; h.href = 'mailto:' + C.HELP_EMAIL; });
   });
 
-  window.OBA = { apiGet: apiGet, apiPost: apiPost, el: el, clear: clear, $: $, safeUrl: safeUrl, store: store, deviceId: deviceId,
+  window.OBA = { loadPosts: loadPosts, freshPostsNext: freshPostsNext, apiGet: apiGet, apiPost: apiPost, el: el, clear: clear, $: $, safeUrl: safeUrl, store: store, deviceId: deviceId,
     todayISO: todayISO, daysUntil: daysUntil, niceDate: niceDate, ago: ago, MONTHS: MONTHS, SECTIONS: SECTIONS, DOMAINS: DOMAINS,
     EXP: EXP, toast: toast, copyText: copyText, config: C };
 })();

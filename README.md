@@ -29,7 +29,7 @@ displays what the backend returns.
 | `assets/fonts/` | Newsreader (headings) and Atkinson Hyperlegible Next (text), self-hosted (SIL Open Font Licence). |
 | `assets/img/` | OBA crest and the school building photo. |
 | `manifest.webmanifest` | Name and icon when the site is added to a phone's home screen. |
-| `_headers` | Security headers for every page (which scripts and connections are allowed). |
+| `_headers` | Security headers for every page (which scripts and connections are allowed), and how long phones may keep fonts, pictures, styles and scripts. |
 | `wrangler.jsonc` | Hosting settings (Cloudflare). Not a page. |
 | `.assetsignore` | Files in the repo that are never served (this README, settings files). |
 
@@ -39,6 +39,8 @@ displays what the backend returns.
 - **Change wording:** edit the text in the `.html` files directly.
 - **Backend moved to a new deployment:** paste the new `/exec` URL into `API_URL` in `assets/js/config.js`. If its address no longer starts with `script.google.com`, also update `connect-src` in `_headers`, or the site cannot reach it.
 - **Added a new script file:** load it with `<script src=...>`. Scripts written inside the HTML page are blocked by `_headers`.
+- **Links between pages** use the short address (`share`, `mentors`, `./` for the bulletin), not `share.html`: Cloudflare would redirect the `.html` form, which costs every tap an extra trip.
+- **Changed a style or script and it does not show:** phones keep styles and scripts for 10 minutes (`_headers`). Wait, or reload twice.
 
 ## Publishing
 

@@ -581,3 +581,16 @@ body.m-in .m-hero p, body.m-in .m-stats { display: none; }
 .fb-card-stars { color: #e0a100; letter-spacing: 2px; margin-bottom: 6px; }
 .fb-card blockquote { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; }
 .fb-card figcaption { color: var(--ink-3); font-size: .92em; }
+
+/* ---------- Feels quicker on taps (Dec 2026) ---------- */
+/* Pages fade into each other instead of flashing white (Chrome on Android and
+   newer browsers; others simply change page as before). */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+/* Buttons, chips and the bottom bar answer the finger at once. */
+a, button, .btn, .chip, label { -webkit-tap-highlight-color: rgba(10, 35, 66, .12); touch-action: manipulation; }
+.btn:active, .chip:active, .tabbar a:active, .topnav a:active, .m-tabbar button:active { transform: scale(.97); opacity: .85; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .btn:active, .chip:active, .tabbar a:active, .topnav a:active, .m-tabbar button:active { transform: none; }
+}

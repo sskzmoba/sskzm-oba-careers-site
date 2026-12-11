@@ -10,3 +10,18 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
+
+# How long phones may keep files without asking again (Dec 2026).
+# Fonts never change under the same name; pictures and videos rarely.
+# Styles and scripts: 10 minutes, so a site update reaches everyone quickly.
+# Pages themselves keep the default (always checked).
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/img/*
+  Cache-Control: public, max-age=604800
+/assets/video/*
+  Cache-Control: public, max-age=604800
+/assets/css/*
+  Cache-Control: public, max-age=600
+/assets/js/*
+  Cache-Control: public, max-age=600

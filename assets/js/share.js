@@ -107,6 +107,7 @@
         return O.apiPost(body);
       }).then(function (r) {
         it.status = r.success ? ((r.published && r.published.length) || r.queued ? 'ok' : 'none') : 'err';
+        if (r.published && r.published.length) O.freshPostsNext();   // the bulletin skips the few-minutes-old copy once, so the new post shows
         results.push({ item: it, res: r });
       }).catch(function () {
         it.status = 'err';
@@ -129,7 +130,7 @@
         el('h2', { text: added.length ? 'Thank you! ' + added.length + ' item' + (added.length > 1 ? 's are' : ' is') + ' now on the bulletin.' : 'Thank you! Your notice has been received.' }),
         queued && !added.length ? el('p', { style: 'margin:6px 0 0', text: 'It will appear once it has been checked, usually within a day.' }) : null));
       if (added.length) status.appendChild(el('div', { class: 'results' }, added.map(function (p) {
-        return el('a', { class: 'result-item', href: 'index.html#p=' + encodeURIComponent(p.id), style: 'display:block;text-decoration:none;color:inherit' },
+        return el('a', { class: 'result-item', href: './#p=' + encodeURIComponent(p.id), style: 'display:block;text-decoration:none;color:inherit' },
           el('b', { text: p.title }), el('div', { style: 'color:var(--sky);font-size:.9em', text: 'See it on the bulletin' }));
       })));
     }
@@ -138,7 +139,7 @@
     });
     status.appendChild(el('div', { style: 'display:flex;gap:10px;margin-top:14px;flex-wrap:wrap' },
       el('button', { class: 'btn btn-primary', type: 'button', onclick: resetAll }, 'Share another'),
-      el('a', { class: 'btn', href: 'index.html' }, 'Go to the bulletin')));
+      el('a', { class: 'btn', href: './' }, 'Go to the bulletin')));
     items = items.filter(function (it) { return it.status === 'err'; }).map(function (it) { it.status = 'ready'; return it; });
     if (results.some(function (r) { return r.item.kind === 'text' && r.res.success; })) $('#text').value = '';
     drawThumbs(); update();

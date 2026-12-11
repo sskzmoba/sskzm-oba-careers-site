@@ -10,7 +10,15 @@
   var drafts = {}, replyTo = {};            // per conversation: unsent text and the message being replied to
   var wide = window.matchMedia('(min-width: 900px)');
 
+  var preload = {}, mentorKey = null, fieldsFilled = false;
   function token() { return O.store(TOKEN_KEY); }
+  // Field filter options come from the server list (sent with m_me), so they always match.
+  function fillFieldFilter() {
+    if (fieldsFilled || !options || !options.fields) return;
+    var sel = $('#m-field');
+    options.fields.forEach(function (f) { sel.appendChild(el('option', { value: f, text: f })); });
+    fieldsFilled = true;
+  }
   function call(action, body) {
     return O.apiPost(Object.assign({ action: action, token: token() }, body || {})).then(function (r) {
       if (r && r.code === 'login') { O.store(TOKEN_KEY, null); showOut(); O.toast('Please log in again.'); throw new Error('login'); }
@@ -41,6 +49,7 @@
   // ---------- Login ----------
   function showOut() {
     stopPoll();
+    if (!$('#m-stats').firstChild) loadStats();
     $('#view-out').hidden = false; $('#view-in').hidden = true;
     document.body.classList.remove('m-in');
   }
@@ -74,9 +83,12 @@
   // ---------- Logged in ----------
   function start() {
     if (!token()) { showOut(); return; }
-    call('m_me').then(function (r) {
+    // One call brings the profile, questions and conversations, so the page opens faster.
+    call('m_me', { with: ['questions', 'inbox'] }).then(function (r) {
       if (!r.success) { showOut(); return; }
       me = r; options = r.options;
+      preload.questions = r.questions || null; preload.inbox = r.inbox || null;
+      fillFieldFilter();
       $('#view-out').hidden = true; $('#view-in').hidden = false;
       document.body.classList.add('m-in');
       $('#hello').textContent = 'Welcome, ' + r.member.name + (r.member.batch ? ' (' + r.member.batch + ')' : '') + '.';
@@ -118,16 +130,21 @@
     open: ['No open questions right now', 'Have something on your mind? Tap “Ask a question” above.'],
     answered: ['Nothing here yet', 'Questions that mentors have taken up stay here for 60 days.']
   };
+  // Shows what we already have at once, then refreshes in the background.
   function loadQuestions() {
-    var list = O.clear($('#q-list'));
-    skeleton(list, 2);
-    call('m_questions').then(function (r) {
-      if (!r.success) { O.clear(list).appendChild(el('p', { class: 'notice err', text: r.message })); return; }
-      qData = r;
-      if (!qSection) qSection = r.is_mentor && r.questions.some(function (q) { return q.section === 'waiting'; }) ? 'waiting' : 'open';
-      fillQFields();
-      renderQuestions();
-    }).catch(function () {});
+    var list = $('#q-list'), pre = preload.questions;
+    preload.questions = null;
+    if (pre) { gotQuestions(pre); return; }
+    if (qData) renderQuestions(); else skeleton(O.clear(list), 2);
+    call('m_questions').then(gotQuestions).catch(function () {});
+  }
+  function gotQuestions(r) {
+    var list = $('#q-list');
+    if (!r.success) { O.clear(list).appendChild(el('p', { class: 'notice err', text: r.message })); return; }
+    qData = r;
+    if (!qSection) qSection = r.is_mentor && r.questions.some(function (q) { return q.section === 'waiting'; }) ? 'waiting' : 'open';
+    fillQFields();
+    renderQuestions();
   }
   function fillQFields() {
     if (qFieldsFilled || !options) return;
@@ -267,9 +284,10 @@
 
   // ---------- Mentors list ----------
   function loadMentors() {
-    var list = O.clear($('#mentor-list'));
-    if (me && !me.profile) { list.appendChild(el('div', { class: 'empty' }, el('p', { text: 'Set up your profile first, then you can write to mentors.' }), el('button', { class: 'btn btn-primary', type: 'button', onclick: function () { showTab('profile'); } }, 'Set up my profile'))); return; }
-    skeleton(list, 2);
+    var list = $('#mentor-list'), key = $('#m-field').value + '|' + $('#m-q').value.trim();
+    if (me && !me.profile) { O.clear(list); list.appendChild(el('div', { class: 'empty' }, el('p', { text: 'Set up your profile first, then you can write to mentors.' }), el('button', { class: 'btn btn-primary', type: 'button', onclick: function () { showTab('profile'); } }, 'Set up my profile'))); return; }
+    if (key !== mentorKey || !list.firstChild) skeleton(O.clear(list), 2);   // same search again: keep the list on screen while it refreshes
+    mentorKey = key;
     call('m_listMentors', { field: $('#m-field').value, q: $('#m-q').value.trim() }).then(function (r) {
       O.clear(list);
       mentors = r.mentors || [];
@@ -353,7 +371,9 @@
   function loadInbox() {
     var box = $('#inbox');
     if (!box.firstChild) skeleton(box, 3);
-    call('m_inbox').then(function (r) {
+    var pre = preload.inbox;
+    preload.inbox = null;
+    (pre ? Promise.resolve(pre) : call('m_inbox')).then(function (r) {
       var threads = r.threads || [];
       O.clear(box);
       setUnread(threads.reduce(function (a, t) { return a + t.unread; }, 0));
@@ -658,13 +678,6 @@
       if (!confirm('Delete your mentors profile, your questions and every message you wrote? This cannot be undone.')) return;
       call('m_deleteMe', { confirm: 'DELETE' }).then(function (r) { O.toast(r.message); O.store(TOKEN_KEY, null); showOut(); loadStats(); });
     });
-    // Field filter options come from the server list, so they always match.
-    O.apiPost({ action: 'm_options' }).then(function (r) {
-      if (!r || !r.success) return;
-      var sel = $('#m-field');
-      r.fields.forEach(function (f) { sel.appendChild(el('option', { value: f, text: f })); });
-    }).catch(function () {});
-    loadStats();
     start();
   });
 })();

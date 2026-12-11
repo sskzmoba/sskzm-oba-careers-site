@@ -15,20 +15,23 @@
 <link rel="preload" href="assets/fonts/atkinson-next-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/theme.js"></script>
 <link rel="stylesheet" href="assets/css/site.css">
+<!-- Fetch the other main pages in the background, so a tap opens them at once. -->
+<link rel="prefetch" href="share">
+<link rel="prefetch" href="mentors">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to the posts</a>
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <a class="brand" href="./">
       <img src="assets/img/oba-logo-96.png" alt="" width="40" height="40">
       <span><b>Careers &amp; Mentors</b><small>SSKZM Old Boys Association</small></span>
     </a>
     <nav class="topnav" aria-label="Main">
-      <a href="index.html" aria-current="page">Bulletin</a>
-      <a href="share.html">Share a notice</a>
-      <a href="mentors.html">Mentors</a>
+      <a href="./" aria-current="page">Bulletin</a>
+      <a href="share">Share a notice</a>
+      <a href="mentors">Mentors</a>
     </nav>
     <button class="textsize" id="textsize" type="button" aria-pressed="false" aria-label="Make text bigger">A+</button>
   </div>
@@ -79,23 +82,23 @@
       </div>
       <div class="share-strip" id="share-strip">
         <p><strong>Seen a notice in the paper or on WhatsApp?</strong>Send a photo of it. We read it and post it here.</p>
-        <a class="btn" href="share.html">Share it</a>
+        <a class="btn" href="share">Share it</a>
       </div>
       <button class="btn load-more" id="more" type="button" hidden>Show more posts</button>
-      <p class="archive-link"><a href="archive.html">Past posts</a> are kept for reference, month by month.</p>
+      <p class="archive-link"><a href="archive">Past posts</a> are kept for reference, month by month.</p>
     </section>
   </div>
 </main>
 
 <footer class="site wrap">
   <p>Run by volunteers of the SSKZM Old Boys Association. Posts are summarised automatically from official notices; always check the official notification before applying. Something wrong? Use “Report” on the post, or write to <a data-help-email href="#"></a>.</p>
-  <p><a href="feedback.html">Feedback</a>. <a href="privacy.html">Privacy</a></p>
+  <p><a href="feedback">Feedback</a>. <a href="privacy">Privacy</a></p>
 </footer>
 
 <nav class="tabbar" aria-label="Main">
-  <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Bulletin</a>
-  <a href="share.html" class="tab-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Share</a>
-  <a href="mentors.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>Mentors</a>
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Bulletin</a>
+  <a href="share" class="tab-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Share</a>
+  <a href="mentors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>Mentors</a>
 </nav>
 
 <dialog class="modal" id="report-dlg">
