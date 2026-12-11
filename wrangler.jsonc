@@ -1,11 +1,16 @@
 // Cloudflare Workers settings for SSKZM Alumni Careers (careers.sskzmoba.org).
-// Static files only, no build step: the repo root is the website.
+// Static files, no build step: the repo root is the website. worker.js adds
+// one route, /api/read (a copy of the open posts kept at Cloudflare); every
+// other address is served as a static file without running the worker.
 // Files that must not be served are listed in .assetsignore.
 {
   "name": "sskzm-alumni-careers",
   "compatibility_date": "2026-12-01",
+  "main": "worker.js",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },

@@ -14,6 +14,10 @@ window.OBA_CONFIG = {
   // Link for people who are not yet life members.
   LIFE_MEMBERSHIP_URL: 'https://pages.razorpay.com/sskzmoba-lifemembership',
 
+  // The copy of the open posts that Cloudflare keeps (a few minutes old at
+  // most, much faster than the backend). Set to '' to always ask the backend.
+  EDGE_READ_URL: '/api/read',
+
   // Posts shown before "Show more" (keeps phones fast).
   PAGE_SIZE: 30
 };

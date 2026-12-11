@@ -31,6 +31,7 @@ displays what the backend returns.
 | `manifest.webmanifest` | Name and icon when the site is added to a phone's home screen. |
 | `_headers` | Security headers for every page (which scripts and connections are allowed), and how long phones may keep fonts, pictures, styles and scripts. |
 | `wrangler.jsonc` | Hosting settings (Cloudflare). Not a page. |
+| `worker.js` | Keeps a copy of the open posts at Cloudflare (`/api/read`) so they load in a fraction of a second. Not a page. Switch off: `EDGE_READ_URL: ''` in `config.js`. |
 | `.assetsignore` | Files in the repo that are never served (this README, settings files). |
 
 ## Common edits
