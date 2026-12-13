@@ -120,7 +120,7 @@
       list.appendChild(el('div', { class: 'empty' },
         el('h3', { text: state.all.length ? 'Nothing matches these filters' : 'No open posts right now' }),
         el('p', { text: state.all.length ? 'Try fewer words, or clear the filters.' : 'New posts are added every morning. You can also share one yourself.' }),
-        state.all.length ? el('button', { class: 'btn', type: 'button', onclick: resetFilters }, 'Clear filters') : el('a', { class: 'btn btn-primary', href: 'share' }, 'Share a notice')));
+        state.all.length ? el('button', { class: 'btn', type: 'button', onclick: resetFilters }, 'Clear filters') : el('a', { class: 'btn btn-primary', href: 'share' }, 'Share an opportunity')));
       $('#more').hidden = true;
       return;
     }
